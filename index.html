@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Operación 027</title>
+<style>
+:root{
+  --bg:#061b14; --panel:#0c2b21; --panel2:#123b2d; --ink:#f5f6ef;
+  --muted:#a9c2b5; --line:#245342; --accent:#8ed0ae; --green:#18a66a; --green2:#0b6b48; --cream:#e7f1ea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{display:flex;justify-content:center}
+button{font:inherit}
+.app{width:100%;max-width:720px;min-height:100vh;padding:18px 17px 28px;
+position:relative;overflow:hidden}
+.app:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;
+background-image:radial-gradient(#bfe8d2 0.6px,transparent .6px);background-size:8px 8px}
+.screen{display:none;min-height:calc(100vh - 46px);flex-direction:column;position:relative;z-index:1}
+.screen.active{display:flex;animation:in .42s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);
+font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.mark{font-weight:850;color:var(--ink)}
+.hero{margin:auto 0}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}
+h1{font-size:clamp(52px,15vw,96px);line-height:.84;margin:20px 0 28px;
+letter-spacing:-.075em;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(32px,8vw,55px);line-height:.94;letter-spacing:-.055em;margin:12px 0 20px;font-weight:850}
+p{font-size:16px;line-height:1.58;margin:0 0 15px;color:#ddd8cf}
+.lead{font-size:19px;max-width:600px;color:#f1eee8}
+strong{color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{border:1px solid var(--green);background:var(--green);color:#04140e;border-radius:12px;
+padding:15px 23px;font-weight:900;cursor:pointer;transition:.18s ease;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #0008}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+.progress-wrap{margin:20px 0 32px}
+.progress-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);
+margin-bottom:9px;letter-spacing:.12em;text-transform:uppercase}
+.progress{height:5px;background:#12362a;border-radius:10px;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:var(--green);transition:width .35s ease}
+.question-card{margin:auto 0}
+.qnum{font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+.answers{display:grid;gap:10px;margin-top:25px}
+.answer{width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);
+color:var(--ink);border-radius:15px;padding:17px 17px;cursor:pointer;display:flex;gap:13px;
+align-items:flex-start;transition:.16s ease}
+.answer:hover{border-color:var(--green);background:var(--panel2);transform:translateX(3px)}
+.answer .letter{font-weight:900;min-width:22px;color:var(--accent)}
+.answer .txt{line-height:1.42}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:25px}
+.scale .answer{justify-content:center;align-items:center;text-align:center;padding:19px 8px;font-weight:800}
+.special{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
+.special .answer{min-height:105px;align-items:center;justify-content:center;text-align:center;font-weight:850}
+.processing{margin:auto;text-align:center}
+.spinner{width:44px;height:44px;border:1px solid #555;border-top-color:var(--accent);
+border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 27px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.processing .kicker{animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.4}}
+.ranking{display:grid;gap:9px;margin:26px 0}
+.rank{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px;
+display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center}
+.rank.first{border-color:var(--green);background:#123b2d;box-shadow:0 10px 30px rgba(24,166,106,.10)}
+.rankpos{font-size:20px;font-weight:900}
+.rankname{font-weight:850}
+.score{font-variant-numeric:tabular-nums;font-weight:900;color:var(--accent)}
+.small{font-size:12px;color:var(--muted);line-height:1.45}
+.reveal{margin:auto 0}
+.lock{font-size:26px;margin-bottom:18px;color:var(--accent)}
+.winner-card{margin-top:22px;border-radius:24px;overflow:hidden;background:var(--panel);
+border:1px solid #2c6a53;box-shadow:0 22px 70px rgba(0,0,0,.38);animation:reveal .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{opacity:0;transform:scale(.97) translateY(16px)}to{opacity:1;transform:none}}
+.winner-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;filter:saturate(.92)}
+.photo-caption{padding:10px 20px 0;font-size:10px;line-height:1.4;color:#8fb6a4;letter-spacing:.03em}.winner-copy{padding:24px}
+.winner-copy .tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9be0bd;font-weight:950;background:#0a4d36;display:inline-block;padding:8px 10px;border-radius:8px}
+.winner-copy h3{font-size:clamp(36px,9vw,54px);line-height:.94;letter-spacing:-.055em;margin:16px 0 12px;color:#f7faf4}
+.winner-copy p{font-size:16px;color:#e8e4dc}
+.note{margin-top:18px;padding:20px 20px;border:1px solid #2b6b53;background:#0a3d2d;
+font-size:16px;line-height:1.5;color:#e7f1ea;border-radius:14px;text-align:center}
+.footer{margin-top:auto;padding-top:20px;color:#7fa795;font-size:10px;text-align:center;letter-spacing:.1em;text-transform:uppercase}
+
+.reveal-screen{padding-bottom:24px}
+.reveal-header{background:#0a3d2d;border:1px solid #2b6b53;border-radius:16px;padding:18px 18px 16px;margin:18px 0 20px}
+.reveal-header .lock{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 9px;color:#9be0bd}
+.reveal-header .kicker{font-size:12px;margin-bottom:7px}
+.reveal-header h2{font-size:clamp(42px,11vw,68px);margin:0;color:#f7faf4}
+.reveal-sub{background:#09271e;border:1px solid #1f4d3d;border-radius:14px;padding:16px 18px;margin:0 0 18px}
+.reveal-sub p{margin:0;font-size:15px;color:#d9e9df}
+.winner-operation{
+  margin:0 0 20px;
+  padding:18px 20px 20px;
+  border:1px solid #2b6b53;
+  border-radius:16px;
+  background:#0a4d36;
+  box-shadow:0 10px 30px rgba(0,0,0,.16);
+}
+.winner-operation-kicker{
+  font-size:11px;
+  line-height:1.2;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:900;
+  color:#9be0bd;
+  margin-bottom:7px;
+}
+.winner-operation-name{
+  font-size:clamp(25px,7vw,38px);
+  line-height:1;
+  letter-spacing:-.025em;
+  font-weight:950;
+  color:#f7faf4;
+}
+
+.winner-card .winner-copy .small{color:#9fc0b0!important}
+@media(max-width:440px){.reveal-header{padding:16px}.winner-copy{padding:20px}.winner-copy h3{font-size:39px}}
+@media(max-width:440px){
+  .app{padding:15px 13px 24px}
+  .special{grid-template-columns:1fr}
+  .special .answer{min-height:75px}
+  p{font-size:15.5px}
+}
+
+.story-line{max-width:620px}
+.story-line p{font-size:16px;line-height:1.6}
+
+</style>
+</head>
+<body data-version="8">
+<div class="app">
+
+<section id="intro" class="screen active">
+  <div class="top"><span class="mark">OPERACIÓN 027</span><span>27</span></div>
+  <div class="hero">
+    <div class="kicker">Una misión de cumpleaños</div>
+    <h1>¿Qué operación<br>te espera?</h1>
+    <p class="lead">Hay un regalo esperando por ti. Para descubrir cuál, tendrás que superar una pequeña evaluación.</p>
+    <p>No hay respuestas correctas. No intentes descubrir qué estamos buscando. Y, sobre todo, <strong>responde lo primero que te venga a la cabeza.</strong></p>
+    <p>Al final sabremos qué operación lleva tu nombre.</p>
+    <div class="actions"><button class="btn" onclick="start()">Empezar</button></div>
+  </div>
+  <div class="footer">15 preguntas · 4 operaciones · 1 resultado</div>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="top"><span class="mark">OPERACIÓN 027</span><span id="tiny">01 / 15</span></div>
+  <div class="progress-wrap"><div class="progress-meta"><span>Evaluación en curso</span><span id="pct">0%</span></div><div class="progress"><i id="bar"></i></div></div>
+  <div class="question-card">
+    <div class="qnum" id="qnum">01</div>
+    <h2 id="question"></h2>
+    <div id="answers" class="answers"></div>
+  </div>
+</section>
+
+<section id="processing" class="screen">
+  <div class="processing">
+    <div class="spinner"></div>
+    <div class="kicker">Procesando expediente</div>
+    <h2>Analizando...</h2>
+    <p>Estamos ordenando tus respuestas.</p>
+  </div>
+</section>
+
+<section id="ranking" class="screen">
+  <div class="top"><span class="mark">OPERACIÓN 027</span><span>Resultado</span></div>
+  <div class="hero" style="margin-top:60px">
+    <div class="kicker">Expediente 027</div>
+    <h2>Tenemos un ranking.</h2>
+    <p class="lead">Estas son las cuatro operaciones que más se acercan a tus respuestas.</p>
+    <div id="rankingList" class="ranking"></div>
+    <p class="small">Los puntajes son internos y se calculan solamente en este dispositivo.</p>
+    <div class="actions"><button class="btn" onclick="goReveal()">Revelar ganador</button></div>
+  </div>
+</section>
+
+<section id="reveal" class="screen reveal-screen">
+  <div class="top"><span class="mark">OPERACIÓN 027</span><span>Clasificado</span></div>
+  <div class="reveal-header">
+    <div class="lock">EXPEDIENTE CERRADO</div>
+    <div class="kicker">Clasificación definitiva</div>
+    <h2>Tenemos un ganador.</h2>
+  </div>
+  <div class="reveal-sub"><p>Los puntajes ya están ordenados. La operación ganadora ya fue determinada.</p></div>
+  <div class="winner-operation" aria-live="polite">
+    <div class="winner-operation-kicker">OPERACIÓN GANADORA</div>
+    <div class="winner-operation-name" id="winner-operation-name">OPERACIÓN —</div>
+  </div>
+  <div class="actions"><button class="btn" onclick="showWinner()">DESCLASIFICAR GANADOR</button></div>
+  <div id="reveal-story" class="winner-copy" style="display:none">
+    <div class="tag" id="story-kicker"></div>
+    <p id="story-intro"></p>
+    <p id="story-body"></p>
+    <div class="actions"><button class="btn" id="story-cta"></button></div>
+  </div>
+  <div id="winner"></div>
+</section>
+
+</div>
+
+
+<script>
+const REVEAL_STORIES = {
+  Sahara: { title:"El Rey León", kicker:"OPERACIÓN SAHARA · DESCLASIFICADA", intro:"Tu misión empieza en pleno Madrid. Una historia que probablemente ya conocés, pero que nunca has visto así.", body:"Música, teatro, color y una puesta en escena enorme. Esta vez no tenés que hacer nada: solo sentate, dejate llevar y disfrutá el espectáculo.", cta:"MISIÓN: EL REY LEÓN" },
+  Púrpura: { title:"Campos de lavanda de Brihuega", kicker:"OPERACIÓN PÚRPURA · DESCLASIFICADA", intro:"Hay algo sospechoso en vos: cuando aparece la posibilidad de conocer un lugar nuevo, normalmente terminás diciendo que sí.", body:"Vas a salir de Madrid, descubrir Brihuega, caminar entre historia y paisajes nuevos y terminar el día rodeado de lavanda al atardecer. Y sí: quiero ver esas fotos.", cta:"MISIÓN: BRIHUEGA" },
+  Loop: { title:"Parque Warner", kicker:"OPERACIÓN LOOP · DESCLASIFICADA", intro:"Hay días para conocer cosas nuevas. Hay días para aprender algo. Y hay días en los que simplemente toca reírse, subirse a todo y volver a tener 12 años por unas horas.", body:"Tus respuestas dejaron bastante claro cuál de esos días te corresponde. Atracciones, montañas rusas, personajes, shows y suficientes excusas para hacer el loco sin consecuencias.", cta:"MISIÓN: PARQUE WARNER" },
+  Tortilla: { title:"Clase de cocina española", kicker:"OPERACIÓN TORTILLA · DESCLASIFICADA", intro:"La investigación encontró una combinación que parecía demasiado obvia para ignorarla: buena comida, algo de alcohol y hacer algo con las manos.", body:"Esta vez no te toca solamente sentarte a comer. Te toca cocinar, probar, aprender y después disfrutar el resultado. Y sí, hay tortilla. ¿La vas a hacer bien o vamos a tener que fingir que quedó deliciosa?", cta:"MISIÓN: COCINA ESPAÑOLA" }
+};
+</script>
+<script>
+const W = {1:1,2:1,3:1,4:1,5:1,6:1.5,7:1,8:1,9:1.5,10:1.7,11:1.5,12:1,13:1,14:1.8,15:1.8};
+
+const gifts = {
+  Sahara: {
+    label:"SAHARA",
+    title:"El Rey León",
+    text:"Una noche para vivir uno de los grandes espectáculos de Madrid: el musical El Rey León.",
+    meta:"Musical · Madrid · 147 min",
+    img:"https://img.asmedia.epimg.net/resizer/v2/5W3YKKQHCJAHRENRXKVXXJUA2E.jpg?auth=cc91f9ec277cd8b7da9abde08ec3a43895a47be893039b62d718aaef6ee43298&height=1200&smart=true&width=1200", fallback:"assets/sahara.png", photoSource:"Referencia fotográfica del musical en el Teatro Lope de Vega"
+  },
+  Púrpura: {
+    label:"PÚRPURA",
+    title:"Campos de lavanda de Brihuega",
+    text:"Una excursión desde Madrid para descubrir Brihuega, su paisaje de lavanda y terminar entre flores al atardecer.",
+    meta:"Excursión · 7 horas · Brihuega",
+    img:"https://irp.cdn-website.com/8c3513ee/dms3rep/multi/festival-lavanda-brihuega.jpg", fallback:"assets/purpura.png", photoSource:"Referencia fotográfica de los campos de lavanda de Brihuega"
+  },
+  Loop: {
+    label:"LOOP",
+    title:"Parque Warner",
+    text:"Un día completo de atracciones, acción y diversión en Parque Warner Madrid.",
+    meta:"Parque · Madrid · 1 día",
+    img:"https://cadenaser.com/resizer/v2/Z3JD4EAG2BE5BGNOA6KE2UYTPA.jpg?auth=f1f48bcb64079eb07a9cf20b962326acd0c235e9ec6fcee22e254bba5599e296", fallback:"assets/loop.png", photoSource:"Referencia fotográfica de Batman Gotham City Escape"
+  },
+  Tortilla: {
+    label:"TORTILLA",
+    title:"Clase de cocina española",
+    text:"Una clase práctica de cocina de paella con tapas y bebidas para aprender, cocinar y disfrutar.",
+    meta:"Cocina · Madrid · 2 horas",
+    img:"https://a.veronikasadventure.com/tour/cook-authentic-paella-in-madrid-with-tapas-sangria-t410037-1.jpg", fallback:"assets/tortilla.png", photoSource:"Referencia fotográfica de una clase de paella, tapas y sangría en Madrid"
+  }
+};
+
+const qs = [
+ {q:"Si mañana no tuvieras absolutamente ninguna obligación, ¿qué te gustaría hacer?", a:[
+  ["A","Salir a conocer algún lugar que todavía no conozco."],
+  ["B","Hacer algo divertido que normalmente no hago."],
+  ["C","Vivir una experiencia especial y diferente."],
+  ["D","Comer, beber, reírme y pasar un buen rato."]]},
+ {q:"Cuando pensás en una experiencia que realmente disfrutaste, ¿qué suele hacerla especial?", a:[
+  ["A","El lugar y todo lo que descubrí."],
+  ["B","La gente, las risas y lo que terminó pasando."],
+  ["C","La sensación de haber vivido algo extraordinario."],
+  ["D","Haber hecho algo que nunca había hecho."]]},
+ {q:"¿Qué tan dispuesto estás a salirte un poquito de tu zona de confort?", scale:true},
+ {q:"Te invitan a hacer algo que nunca has hecho. ¿Qué sería lo primero que pensarías?", a:[
+  ["A","Dejarme sorprender."],["B","Explorar y descubrir cómo funciona."],["C","Lanzarme y probarlo."],["D","Participar y hacerlo con otras personas."]]},
+ {q:"Tenés un día libre y nadie ha planeado absolutamente nada. ¿Cómo te suena?", a:[
+  ["A","Perfecto. Ya veremos qué hacemos."],["B","Bien, mientras tengamos una idea general."],["C","Preferiría saber al menos qué vamos a hacer."],["D","Me gusta más cuando alguien ya tiene el plan resuelto."]]},
+ {q:"¿Cuál de estas cosas te despierta más curiosidad?", a:[
+  ["A","Descubrir un lugar que no sabía que existía."],["B","Probar algo que nunca había hecho."],["C","Ver algo que normalmente solo habría visto en películas."],["D","Aprender a hacer algo que después pueda repetir."]]},
+ {q:"Cuando tenés un día solo para vos, ¿qué te gustaría encontrar en el plan?", a:[
+  ["A","La posibilidad de descubrir algo que no conocía."],
+  ["B","Algo inesperado que me saque de la rutina."],
+  ["C","Mucha acción y cosas por hacer."],
+  ["D","Algo rico para disfrutar con calma."]]},
+ {q:"Si alguien eligiera una experiencia para vos sin preguntarte, ¿qué te gustaría que hubiera tenido en cuenta?", a:[
+  ["A","Que me permitiera descubrir algo que no conocía."],
+  ["B","Que tuviera una historia o algo curioso detrás."],
+  ["C","Que fuera divertida y me sacara de la rutina."],
+  ["D","Que pudiera probar, aprender y disfrutar algo rico."]]},
+ {q:"Si pudieras volver mañana a casa con una sola cosa de la experiencia, ¿qué escogerías?", a:[
+  ["A","Una historia que contar."],["B","Fotos de un lugar increíble."],["C","Una anécdota que probablemente nadie te va a creer."],["D","Una habilidad nueva."]]},
+ {q:"Las cuatro opciones tienen un pequeño inconveniente. ¿Cuál estarías más dispuesto a aceptar?", a:[
+  ["A","Estar sentado durante varias horas."],["B","Tener que desplazarme fuera de Madrid."],["C","Terminar bastante cansado."],["D","Tener que seguir instrucciones y participar."]]},
+ {q:"¿Qué te parece más emocionante de estar en un lugar que todavía estás conociendo?", a:[
+  ["A","Encontrar lugares que no conocía."],["B","Descubrir historias y cosas curiosas del lugar."],["C","Encontrar planes que no haría normalmente."],["D","Conocer gente y descubrir qué termina pasando."]]},
+ {q:"Cuando hacés algo por tu cuenta, ¿qué valorás más?", a:[
+  ["A","Poder ir a mi ritmo y decidir sobre la marcha."],
+  ["B","Sentir que estoy descubriendo algo nuevo."],
+  ["C","Que el día tenga acción y cosas que hacer."],
+  ["D","Participar activamente y aprender algo en el camino."]]},
+ {q:"Sin pensarlo demasiado... ¿qué te atrae más?", special:true},
+ {q:"Cuando te regalan una experiencia, ¿qué te resulta más atractivo?", a:[
+  ["A","Sentarme, disfrutar y dejar que la experiencia me lleve."],["B","Salir a descubrir algo."],["C","Estar haciendo cosas y que el día tenga bastante acción."],["D","Participar activamente y sentir que yo también estoy construyendo la experiencia."]]},
+ {q:"Si tuvieras que elegir una sola cosa... ¿qué hace que un plan valga realmente la pena?", a:[
+  ["A","Que esté muy bien hecho y me sorprenda."],["B","Que me permita descubrir algo nuevo."],["C","Que me haga reír y divertirme muchísimo."],["D","Que pueda disfrutarlo con otras personas y participar."]]}
+];
+
+// Score vectors are [Sahara, Púrpura, Loop, Tortilla]
+const V = {
+  1:{A:[2,5,2,1],B:[1,1,4,2],C:[5,2,3,2],D:[1,1,2,5]},
+  2:{A:[2,5,2,1],B:[1,1,3,2],C:[5,2,3,2],D:[1,1,2,5]},
+  3:{A:[3,3,1,3],B:[3,3,2,3],C:[3,3,3,3],D:[4,3,3,4],E:[4,3,5,4]},
+  4:{A:[5,3,2,2],B:[3,5,3,2],C:[3,2,5,3],D:[3,2,3,5]},
+  5:{A:[3,5,3,3],B:[3,4,3,4],C:[4,2,2,3],D:[3,3,3,4]},
+  6:{A:[2,5,2,1],B:[3,3,3,5],C:[5,1,3,1],D:[2,2,2,5]},
+  7:{A:[3,5,2,2],B:[3,4,3,3],C:[3,2,4,2],D:[2,2,2,5]},
+  8:{A:[4,5,2,2],B:[4,4,2,2],C:[2,2,4,3],D:[2,2,3,5]},
+  9:{A:[5,3,3,3],B:[3,5,3,1],C:[2,1,5,3],D:[2,2,2,5]},
+  10:{A:[5,2,1,2],B:[2,5,3,2],C:[2,3,4,3],D:[2,2,3,5]},
+  11:{A:[2,5,2,2],B:[4,5,2,2],C:[2,2,4,3],D:[2,2,4,4]},
+  12:{A:[3,4,2,2],B:[2,5,2,2],C:[2,2,4,2],D:[2,2,3,5]},
+  13:{A:[2,5,3,2],B:[3,2,4,3],C:[5,3,3,3],D:[2,2,3,5]},
+  14:{A:[5,3,2,3],B:[3,5,3,2],C:[3,2,4,3],D:[3,2,3,5]},
+  15:{A:[5,2,3,2],B:[3,5,3,2],C:[3,2,4,4],D:[3,2,3,5]}
+};
+
+let idx=0;
+let scores=[0,0,0,0];
+let ranking=[];
+let winner=null;
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function start(){
+  idx=0; scores=[0,0,0,0]; show("quiz"); render();
+}
+function render(){
+  const n=idx+1, item=qs[idx];
+  document.getElementById("tiny").textContent=String(n).padStart(2,"0")+" / 15";
+  document.getElementById("qnum").textContent=String(n).padStart(2,"0");
+  document.getElementById("pct").textContent=Math.round((idx/15)*100)+"%";
+  document.getElementById("bar").style.width=((idx/15)*100)+"%";
+  document.getElementById("question").textContent=item.q;
+  const box=document.getElementById("answers"); box.innerHTML="";
+  if(item.scale){
+    box.className="scale";
+    const labels=["1","2","3","4","5"];
+    labels.forEach((lab,i)=>{
+      const b=document.createElement("button"); b.className="answer"; b.textContent=lab;
+      b.onclick=()=>choose(String.fromCharCode(65+i)); box.appendChild(b);
+    });
+  } else if(item.special){
+    box.className="special";
+    [["A","","DESCUBRIR"],["B","","EXPERIMENTAR"],["C","","SORPRENDERME"],["D","","DISFRUTAR"]].forEach(([k,icon,t])=>{
+      const b=document.createElement("button"); b.className="answer"; b.innerHTML=`<span>${t}</span>`;
+      b.onclick=()=>choose(k); box.appendChild(b);
+    });
+  } else {
+    box.className="answers";
+    item.a.forEach(([k,t])=>{
+      const b=document.createElement("button"); b.className="answer";
+      b.innerHTML=`<span class="letter">${k}</span><span class="txt">${t}</span>`;
+      b.onclick=()=>choose(k); box.appendChild(b);
+    });
+  }
+}
+function choose(k){
+  const vec=V[idx+1][k];
+  const w=W[idx+1];
+  for(let i=0;i<4;i++) scores[i]+=vec[i]*w;
+  idx++;
+  if(idx<qs.length) render();
+  else finish();
+}
+function finish(){
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("pct").textContent="100%";
+  show("processing");
+  setTimeout(()=>buildRanking(),1100);
+}
+function rankingNote(position){
+  return {1:"Tu combinación más compatible",2:"Muy cerca...",3:"No estuvo nada mal",4:"También había argumentos a favor"}[position] || "";
+}
+function buildRanking(){
+  const names=["Sahara","Púrpura","Loop","Tortilla"];
+  const max=97.5;
+  ranking=names.map((name,i)=>({name,raw:scores[i],score:Math.round((scores[i]/max)*100)}))
+    .sort((a,b)=>b.score-a.score || b.raw-a.raw);
+  winner=ranking[0].name;
+  const list=document.getElementById("rankingList");
+  list.innerHTML="";
+  ranking.forEach((r,i)=>{
+    const el=document.createElement("div");
+    el.className="rank"+(i===0?" first":"");
+    el.innerHTML=`<div class="rankpos">${i===0?"🥇":i===1?"🥈":i===2?"🥉":"🏅"}</div>
+      <div><div class="rankname">OPERACIÓN ${r.name.toUpperCase()}</div><div class="small">${rankingNote(i+1)}</div></div>
+      <div class="score">${r.score}</div>`;
+    list.appendChild(el);
+  });
+  show("ranking");
+}
+function goReveal(){
+  const op=document.getElementById("winner-operation-name");
+  if(op && winner) op.textContent="OPERACIÓN "+winner.toUpperCase();
+  show("reveal");
+}
+function showWinner(){
+  const g=gifts[winner];
+  document.getElementById("winner").innerHTML=`
+    <div class="winner-card">
+      <img src="${g.img}" alt="Referencia fotográfica de ${g.title}" onerror="this.onerror=null;this.src='${g.fallback}'">
+      <div class="photo-caption">${g.photoSource}</div>
+      <div class="winner-copy">
+        <div class="tag">OPERACIÓN ${g.label} · DESCLASIFICADA</div>
+        <h3>${g.title}</h3>
+        <p>${g.text}</p>
+        <div class="small" style="color:#bbb">${g.meta}</div>
+      </div>
+    </div>
+    </div>
+    <div id="story-slot"></div>
+    <div class="note"><strong>27 · FELIZ CUMPLEAÑOS, PECAS.</strong><br>Que disfrutés mucho esta misión.</div>`;
+  renderRevealStory(winner);
+}
+</script>
+
+<script>
+function renderRevealStory(winnerName){
+  const story = REVEAL_STORIES[winnerName];
+  if(!story) return;
+  const box=document.getElementById("reveal-story");
+  if(!box) return;
+  document.getElementById("story-kicker").textContent=story.kicker;
+  document.getElementById("story-intro").textContent=story.intro;
+  document.getElementById("story-body").textContent=story.body;
+  document.getElementById("story-cta").textContent=story.cta;
+  box.style.display="block";
+  const slot=document.getElementById("story-slot");
+  if(slot) slot.appendChild(box);
+}
+</script>
+
+</body>
+</html>
