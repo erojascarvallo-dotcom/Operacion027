@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#f5f3ea">
 <title>Operación 027</title>
 <style>
 :root{
-  --bg:#061b14; --panel:#0c2b21; --panel2:#123b2d; --ink:#f5f6ef;
-  --muted:#a9c2b5; --line:#245342; --accent:#8ed0ae; --green:#18a66a; --green2:#0b6b48; --cream:#e7f1ea;
+  --bg:#f5f3ea; --panel:#ffffff; --panel2:#ffffff; --ink:#26332c;
+  --muted:#657067; --line:#d5d9d2; --accent:#49634f; --green:#6f8b73; --green2:#58705d; --cream:#eef0e8;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
@@ -24,38 +24,39 @@ background-image:radial-gradient(#bfe8d2 0.6px,transparent .6px);background-size
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);
 font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.mark{font-weight:850;color:var(--ink)}
+.mark{font-weight:650;color:var(--ink)}
 .hero{margin:auto 0}
-.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}
-h1{font-size:clamp(52px,15vw,96px);line-height:.84;margin:20px 0 28px;
-letter-spacing:-.075em;font-weight:900;text-wrap:balance}
-h2{font-size:clamp(32px,8vw,55px);line-height:.94;letter-spacing:-.055em;margin:12px 0 20px;font-weight:850}
-p{font-size:16px;line-height:1.58;margin:0 0 15px;color:#ddd8cf}
-.lead{font-size:19px;max-width:600px;color:#f1eee8}
-strong{color:#fff}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(48px,15vw,96px);line-height:.84;margin:20px 0 28px;
+letter-spacing:-.075em;font-weight:650;text-wrap:balance}
+h2{font-size:clamp(30px,8vw,55px);line-height:.94;letter-spacing:-.055em;margin:12px 0 20px;font-weight:600}
+p{font-size:16px;line-height:1.58;margin:0 0 15px;color:#465149}
+.lead{font-size:19px;max-width:600px;color:#26332c}
+strong{color:#49634f}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.btn{border:1px solid var(--green);background:var(--green);color:#04140e;border-radius:12px;
-padding:15px 23px;font-weight:900;cursor:pointer;transition:.18s ease;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn{border:1px solid var(--green);background:var(--green);color:#243128;border-radius:12px;
+padding:15px 23px;font-weight:600;cursor:pointer;transition:.18s ease;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #0008}
 .btn.secondary{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
 .progress-wrap{margin:20px 0 32px}
-.progress-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);
 margin-bottom:9px;letter-spacing:.12em;text-transform:uppercase}
-.progress{height:5px;background:#12362a;border-radius:10px;overflow:hidden}
+.progress{height:5px;background:#dfe3dc;border-radius:10px;overflow:hidden}
 .progress>i{display:block;height:100%;width:0;background:var(--green);transition:width .35s ease}
 .question-card{margin:auto 0}
-.qnum{font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+.qnum{font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 .answers{display:grid;gap:10px;margin-top:25px}
-.answer{width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);
+.answer{width:100%;text-align:left;border:1px solid var(--line);background:#ffffff;
 color:var(--ink);border-radius:15px;padding:17px 17px;cursor:pointer;display:flex;gap:13px;
 align-items:flex-start;transition:.16s ease}
-.answer:hover{border-color:var(--green);background:var(--panel2);transform:translateX(3px)}
-.answer .letter{font-weight:900;min-width:22px;color:var(--accent)}
+.answer:hover{border-color:var(--green);background:#ffffff;transform:translateX(3px)}
+.answer:active{transform:translateY(1px);border-color:var(--accent)}
+.answer .letter{font-weight:700;min-width:22px;color:var(--accent)}
 .answer .txt{line-height:1.42}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:25px}
-.scale .answer{justify-content:center;align-items:center;text-align:center;padding:19px 8px;font-weight:800}
+.scale .answer{justify-content:center;align-items:center;text-align:center;padding:19px 8px;font-weight:600}
 .special{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
-.special .answer{min-height:105px;align-items:center;justify-content:center;text-align:center;font-weight:850}
+.special .answer{min-height:105px;align-items:center;justify-content:center;text-align:center;font-weight:600}
 .processing{margin:auto;text-align:center}
 .spinner{width:44px;height:44px;border:1px solid #555;border-top-color:var(--accent);
 border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 27px}
@@ -65,59 +66,38 @@ border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 27px}
 .ranking{display:grid;gap:9px;margin:26px 0}
 .rank{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px;
 display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center}
-.rank.first{border-color:var(--green);background:#123b2d;box-shadow:0 10px 30px rgba(24,166,106,.10)}
-.rankpos{font-size:20px;font-weight:900}
-.rankname{font-weight:850}
-.score{font-variant-numeric:tabular-nums;font-weight:900;color:var(--accent)}
+.rank.first{border-color:var(--green);background:#eef0e8;box-shadow:0 10px 30px rgba(70,90,70,.10)}
+.rankpos{font-size:20px;font-weight:650}
+.rankname{font-weight:600}
+.score{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
 .small{font-size:12px;color:var(--muted);line-height:1.45}
 .reveal{margin:auto 0}
 .lock{font-size:26px;margin-bottom:18px;color:var(--accent)}
-.winner-card{margin-top:22px;border-radius:24px;overflow:hidden;background:var(--panel);
-border:1px solid #2c6a53;box-shadow:0 22px 70px rgba(0,0,0,.38);animation:reveal .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes reveal{from{opacity:0;transform:scale(.97) translateY(16px)}to{opacity:1;transform:none}}
-.winner-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;filter:saturate(.92)}
-.photo-caption{padding:10px 20px 0;font-size:10px;line-height:1.4;color:#8fb6a4;letter-spacing:.03em}.winner-copy{padding:24px}
-.winner-copy .tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9be0bd;font-weight:950;background:#0a4d36;display:inline-block;padding:8px 10px;border-radius:8px}
-.winner-copy h3{font-size:clamp(36px,9vw,54px);line-height:.94;letter-spacing:-.055em;margin:16px 0 12px;color:#f7faf4}
-.winner-copy p{font-size:16px;color:#e8e4dc}
-.note{margin-top:18px;padding:20px 20px;border:1px solid #2b6b53;background:#0a3d2d;
-font-size:16px;line-height:1.5;color:#e7f1ea;border-radius:14px;text-align:center}
-.footer{margin-top:auto;padding-top:20px;color:#7fa795;font-size:10px;text-align:center;letter-spacing:.1em;text-transform:uppercase}
+.winner-card{margin-top:28px;border-radius:22px;overflow:hidden;background:var(--panel);
+border:1px solid var(--line);box-shadow:0 16px 42px rgba(34,50,42,.10);animation:reveal .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.winner-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.photo-caption{padding:9px 20px 0;font-size:11px;line-height:1.4;color:#657067;letter-spacing:.03em}.winner-copy{padding:22px 24px 26px}
+.winner-copy .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;display:block;padding:0;background:none;border:0}
+.winner-copy h3{font-size:clamp(36px,9vw,54px);line-height:.94;letter-spacing:-.055em;margin:13px 0 12px;color:var(--ink)}
+.winner-copy p{font-size:16px;line-height:1.55;color:#465149;margin-bottom:0}
+.mission-label{margin-top:20px;font-size:12px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:#657067;font-weight:650}
+.note{margin:28px 0 4px;padding:0;border:0;background:none;font-size:12px;line-height:1.5;color:#536058;border-radius:0;text-align:center;letter-spacing:.08em;text-transform:uppercase}
+.footer{margin-top:auto;padding-top:20px;color:#7fa795;font-size:12px;text-align:center;letter-spacing:.1em;text-transform:uppercase}
 
 .reveal-screen{padding-bottom:24px}
-.reveal-header{background:#0a3d2d;border:1px solid #2b6b53;border-radius:16px;padding:18px 18px 16px;margin:18px 0 20px}
-.reveal-header .lock{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 9px;color:#9be0bd}
-.reveal-header .kicker{font-size:12px;margin-bottom:7px}
-.reveal-header h2{font-size:clamp(42px,11vw,68px);margin:0;color:#f7faf4}
-.reveal-sub{background:#09271e;border:1px solid #1f4d3d;border-radius:14px;padding:16px 18px;margin:0 0 18px}
-.reveal-sub p{margin:0;font-size:15px;color:#d9e9df}
-.winner-operation{
-  margin:0 0 20px;
-  padding:18px 20px 20px;
-  border:1px solid #2b6b53;
-  border-radius:16px;
-  background:#0a4d36;
-  box-shadow:0 10px 30px rgba(0,0,0,.16);
-}
-.winner-operation-kicker{
-  font-size:11px;
-  line-height:1.2;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  font-weight:900;
-  color:#9be0bd;
-  margin-bottom:7px;
-}
-.winner-operation-name{
-  font-size:clamp(25px,7vw,38px);
-  line-height:1;
-  letter-spacing:-.025em;
-  font-weight:950;
-  color:#f7faf4;
-}
+.reveal-header{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;margin:18px 0 14px;box-shadow:0 10px 28px rgba(34,50,42,.07)}
+.reveal-header .lock{font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 12px;color:var(--accent);font-weight:750}
+.reveal-header .kicker{font-size:18px;line-height:1.15;margin-bottom:9px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
+.reveal-header h2{font-size:clamp(34px,9vw,56px);line-height:.98;margin:0;color:var(--ink);letter-spacing:-.045em}
+.reveal-sub{background:transparent;border:0;border-left:2px solid var(--green);border-radius:0;padding:2px 0 2px 16px;margin:0 0 20px}
+.reveal-sub p{margin:0;font-size:14px;line-height:1.55;color:#536058}
+.winner-operation{margin:0 0 20px;padding:18px 20px 19px;border:1px solid var(--line);border-radius:16px;background:#f8f9f5;box-shadow:none}
+.winner-operation-kicker{font-size:11px;line-height:1.2;letter-spacing:.17em;text-transform:uppercase;font-weight:750;color:var(--accent);margin-bottom:8px}
+.winner-operation-name{font-size:clamp(27px,7vw,40px);line-height:1;letter-spacing:-.03em;font-weight:700;color:var(--ink)}
 
-.winner-card .winner-copy .small{color:#9fc0b0!important}
-@media(max-width:440px){.reveal-header{padding:16px}.winner-copy{padding:20px}.winner-copy h3{font-size:39px}}
+.winner-card .winner-copy .small{color:#657067!important}
+@media(max-width:440px){.reveal-header{padding:19px 18px 18px}.reveal-header .kicker{font-size:17px}.winner-operation{padding:17px 18px}.winner-copy{padding:20px}.winner-copy h3{font-size:36px} h1{font-size:46px} h2{font-size:36px}}
 @media(max-width:440px){
   .app{padding:15px 13px 24px}
   .special{grid-template-columns:1fr}
@@ -172,7 +152,7 @@ font-size:16px;line-height:1.5;color:#e7f1ea;border-radius:14px;text-align:cente
     <h2>Tenemos un ranking.</h2>
     <p class="lead">Estas son las cuatro operaciones que más se acercan a tus respuestas.</p>
     <div id="rankingList" class="ranking"></div>
-    <p class="small">Los puntajes son internos y se calculan solamente en este dispositivo.</p>
+    <p class="small"></p>
     <div class="actions"><button class="btn" onclick="goReveal()">Revelar ganador</button></div>
   </div>
 </section>
@@ -185,16 +165,12 @@ font-size:16px;line-height:1.5;color:#e7f1ea;border-radius:14px;text-align:cente
     <h2>Tenemos un ganador.</h2>
   </div>
   <div class="reveal-sub"><p>Los puntajes ya están ordenados. La operación ganadora ya fue determinada.</p></div>
-  <div class="winner-operation" aria-live="polite">
-    <div class="winner-operation-kicker">OPERACIÓN GANADORA</div>
-    <div class="winner-operation-name" id="winner-operation-name">OPERACIÓN —</div>
-  </div>
-  <div class="actions"><button class="btn" onclick="showWinner()">DESCLASIFICAR GANADOR</button></div>
-  <div id="reveal-story" class="winner-copy" style="display:none">
-    <div class="tag" id="story-kicker"></div>
-    <p id="story-intro"></p>
-    <p id="story-body"></p>
-    <div class="actions"><button class="btn" id="story-cta"></button></div>
+  <div id="reveal-prelude">
+    <div class="winner-operation" aria-live="polite">
+      <div class="winner-operation-kicker">OPERACIÓN GANADORA</div>
+      <div class="winner-operation-name" id="winner-operation-name">OPERACIÓN —</div>
+    </div>
+    <div class="actions"><button class="btn" onclick="showWinner()">ABRIR INSTRUCCIONES DE LA OPERACIÓN</button></div>
   </div>
   <div id="winner"></div>
 </section>
@@ -394,39 +370,27 @@ function goReveal(){
 }
 function showWinner(){
   const g=gifts[winner];
+  const story=REVEAL_STORIES[winner];
+  const prelude=document.getElementById("reveal-prelude");
+  if(prelude) prelude.style.display="none";
+  document.getElementById("reveal-header");
+  document.getElementById("reveal-sub");
   document.getElementById("winner").innerHTML=`
     <div class="winner-card">
       <img src="${g.img}" alt="Referencia fotográfica de ${g.title}" onerror="this.onerror=null;this.src='${g.fallback}'">
       <div class="photo-caption">${g.photoSource}</div>
       <div class="winner-copy">
-        <div class="tag">OPERACIÓN ${g.label} · DESCLASIFICADA</div>
+        <div class="tag">${story.kicker}</div>
         <h3>${g.title}</h3>
-        <p>${g.text}</p>
-        <div class="small" style="color:#bbb">${g.meta}</div>
+        <p>${story.intro}</p>
+        <p>${story.body}</p>
+        <div class="mission-label">${story.cta}</div>
       </div>
     </div>
-    </div>
-    <div id="story-slot"></div>
-    <div class="note"><strong>27 · FELIZ CUMPLEAÑOS, PECAS.</strong><br>Que disfrutés mucho esta misión.</div>`;
-  renderRevealStory(winner);
+    <div class="note"><strong>27 · FELIZ CUMPLEAÑOS, PECAS.</strong></div>`;
 }
 </script>
 
-<script>
-function renderRevealStory(winnerName){
-  const story = REVEAL_STORIES[winnerName];
-  if(!story) return;
-  const box=document.getElementById("reveal-story");
-  if(!box) return;
-  document.getElementById("story-kicker").textContent=story.kicker;
-  document.getElementById("story-intro").textContent=story.intro;
-  document.getElementById("story-body").textContent=story.body;
-  document.getElementById("story-cta").textContent=story.cta;
-  box.style.display="block";
-  const slot=document.getElementById("story-slot");
-  if(slot) slot.appendChild(box);
-}
-</script>
 
 </body>
 </html>
